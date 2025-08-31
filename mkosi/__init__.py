@@ -1841,16 +1841,10 @@ def build_uki(
         else:
             arguments += ["--pcr-private-key", context.config.sign_expected_pcr_key]
     elif ArtifactOutput.pcrs in context.config.split_artifacts:
-        assert context.config.sign_expected_pcr_certificate
-
         json_out = True
         arguments += [
             "--policy-digest",
             "--pcr-banks", "sha256",
-            "--pcr-certificate", workdir(context.config.sign_expected_pcr_certificate),
-        ]  # fmt: skip
-        options += [
-            "--ro-bind", context.config.sign_expected_pcr_certificate, workdir(context.config.sign_expected_pcr_certificate),  # noqa: E501
         ]  # fmt: skip
 
     if microcodes:
